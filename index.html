@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10130f">
+  <meta name="description" content="MayhemSMP — a fresh Minecraft adventure is coming soon.">
+  <title>MayhemSMP — Your next adventure</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="intro" id="intro" aria-label="Opening animation" hidden>
+    <div class="intro-scene">
+      <div class="stone" id="stone">
+        <svg viewBox="0 0 120 120" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#626964" d="M0 0h120v120H0z"/><path fill="#707a72" d="M0 0h60v15H0zM75 15h45v30H90V30H75zM15 45h30v15H15zM45 75h45v15H45zM90 105h30v15H90z"/><path fill="#525a54" d="M60 0h15v15H60zM0 30h15v30H0zM45 30h15v15H45zM90 45h30v15H90zM15 75h15v30H15zM60 90h30v15H60zM0 105h30v15H0z"/><path fill="#858f86" d="M15 15h30v15H15zM60 45h15v15H60zM105 75h15v15h-15zM30 90h15v15H30z"/>
+        </svg>
+        <svg class="cracks" viewBox="0 0 120 120" aria-hidden="true">
+          <g class="crack crack-one"><path d="M84 19 72 33 79 42 64 52 71 64 58 75"/><path d="m72 33-17-2-9-12M64 52 45 49 34 57"/></g>
+          <g class="crack crack-two"><path d="M58 75 44 79 36 94 18 98M71 64 88 69 93 85 111 92M79 42l18-5 11-12"/><path d="m44 79-5-13-14-3M88 69l7-14 15-4"/></g>
+          <g class="crack crack-three"><path d="m58 75 5 15-9 12 3 18M36 94l-6 20M93 85l-3 23 12 12M45 49 39 36 26 31 22 16"/><path d="m79 42 4 12 15 5M64 52 57 42l-13-1M71 64 57 66 51 59"/></g>
+        </svg>
+      </div>
+      <svg class="pickaxe" id="pickaxe" viewBox="0 0 120 120" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#231b16" d="M24 97h8V87h8V77h8V67h8V57h8V47h13v14h-8v10h-8v10h-8v10h-8v10h-8v8H24z"/>
+        <path fill="#8d6138" d="M29 96h8V86h8V76h8V66h8V56h8v6h-7v9h-8v10h-8v10h-8v10h-9z"/><path fill="#d2a06a" d="M35 91h5v-7h5v5h-5v7h-5zm13-16h5v-7h5v5h-5v7h-5z"/>
+        <path fill="#092f31" d="M35 24h9V17h30v6h15v8h9v12h-9v-6h-9V31H67v9h-8v10h-9V39H35v6h-9v8h-9V41h9V31h9z"/>
+        <path fill="#37c9c4" d="M35 27h10v-6h27v6h14v8H75v-5H63v9h-8v7h-5V34H35v6h-8v7h-5v-5h7V32h6z"/>
+        <path fill="#a0fff0" d="M44 21h28v5H44zm-9 7h10v5H35zm39 0h11v5H74z"/>
+      </svg>
+      <div class="fragments" id="fragments"></div>
+    </div>
+    <p class="intro-caption">A new adventure is taking shape<span>...</span></p><button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+  </div>
+
+  <header class="header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="MayhemSMP home"><img src="avatar.png" alt=""><span>MAYHEM<span>SMP</span></span></a>
+      <div class="nav-links"><a href="#features">Features</a><a href="#release">Release</a></div>
+      <!-- Replace # with your Discord invite or server link. -->
+      <a class="button button-outline nav-cta" href="#" data-placeholder>Join the community <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A NEW WORLD IS COMING</p>
+        <h1>Mayhem<span>SMP.</span></h1>
+        <p class="hero-subtitle">Your next big adventure starts here.</p>
+        <p class="hero-description">Build your story, find your people, and make this world yours.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#" data-placeholder>Join Server <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#features">Explore the server <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-note"><span class="small-square"></span> Minecraft SMP <span class="divider">/</span> Full release coming soon</p>
+      </div>
+      <div class="hero-art">
+        <div class="art-frame"><img src="avatar.png" alt="MayhemSMP logo against a Minecraft-inspired landscape"><div class="art-shade"></div><div class="art-label"><span>YOUR WORLD AWAITS</span><strong>PLAY YOUR WAY <span>↗</span></strong></div></div>
+        <div class="art-tag"><span class="tag-spark">✳</span><div><strong>Something new</strong><span>is on the horizon.</span></div></div>
+        <span class="art-cross cross-one" aria-hidden="true">+</span><span class="art-cross cross-two" aria-hidden="true">+</span>
+      </div>
+    </section>
+
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">THE MAYHEM EXPERIENCE</p><h2>More than just<br><span>survival.</span></h2></div><p>New adventures, new faces, and plenty of reasons to come back.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🎫</span><span>01</span></div><h3>Custom Battle Pass</h3><p>Make progress your own and unlock unique rewards along the way.</p><span class="card-line" aria-hidden="true"></span></article>
+          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🎉</span><span>02</span></div><h3>Custom Events</h3><p>Jump into regular events made for the whole community.</p><span class="card-line" aria-hidden="true"></span></article>
+          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🌍</span><span>03</span></div><h3>Fresh World</h3><p>Explore a new world and leave your mark wherever you go.</p><span class="card-line" aria-hidden="true"></span></article>
+          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🎥</span><span>04</span></div><h3>Content Creation</h3><p>Videos and streams are coming soon. The stories are just beginning.</p><span class="card-line" aria-hidden="true"></span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="release section" id="release"><div class="container"><div class="release-panel"><div class="release-pattern" aria-hidden="true">✳</div><div class="release-copy"><p class="eyebrow"><span class="status-dot"></span> FULL RELEASE COMING SOON</p><h2>Be there from<br><span>the beginning.</span></h2><p>We’re getting everything ready. Join our Discord for news, updates, and a place in the community.</p><a class="button button-primary" href="#" data-placeholder>Join Discord to stay updated <span aria-hidden="true">↗</span></a></div></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#top"><img src="avatar.png" alt=""><span>MAYHEM<span>SMP</span></span></a><p>© <span id="year">2026</span> MayhemSMP. Not affiliated with Mojang or Microsoft.</p><div class="socials"><a href="#" data-placeholder>Discord ↗</a><a href="#" data-placeholder>YouTube ↗</a></div></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
