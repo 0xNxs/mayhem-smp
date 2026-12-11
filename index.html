@@ -10,6 +10,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="intro" id="intro" aria-label="Opening animation" hidden>
     <div class="intro-scene">
       <div class="stone" id="stone">
@@ -23,11 +24,13 @@
         </svg>
       </div>
       <svg class="pickaxe" id="pickaxe" viewBox="0 0 120 120" aria-hidden="true" shape-rendering="crispEdges">
-        <path fill="#231b16" d="M24 97h8V87h8V77h8V67h8V57h8V47h13v14h-8v10h-8v10h-8v10h-8v10h-8v8H24z"/>
-        <path fill="#8d6138" d="M29 96h8V86h8V76h8V66h8V56h8v6h-7v9h-8v10h-8v10h-8v10h-9z"/><path fill="#d2a06a" d="M35 91h5v-7h5v5h-5v7h-5zm13-16h5v-7h5v5h-5v7h-5z"/>
-        <path fill="#092f31" d="M35 24h9V17h30v6h15v8h9v12h-9v-6h-9V31H67v9h-8v10h-9V39H35v6h-9v8h-9V41h9V31h9z"/>
-        <path fill="#37c9c4" d="M35 27h10v-6h27v6h14v8H75v-5H63v9h-8v7h-5V34H35v6h-8v7h-5v-5h7V32h6z"/>
-        <path fill="#a0fff0" d="M44 21h28v5H44zm-9 7h10v5H35zm39 0h11v5H74z"/>
+        <path fill="#241b16" d="M48 28h24v89H48z"/>
+        <path fill="#835632" d="M53 30h14v82H53z"/>
+        <path fill="#bf8b52" d="M54 43h7v14h-7zM59 69h7v14h-7zM54 94h7v12h-7z"/>
+        <path fill="#092d2e" d="M10 30V20h10V10h10V0h60v10h10v10h10v10h10v30h-10V50h-10V40H80v10H70v10H50V50H40V40H20v10H10v10H0V30z"/>
+        <path fill="#36c4bf" d="M10 32V24h10V14h10V8h60v6h10v10h10v8h4v16h-6v-8h-8v-8H76v8h-8v8H52v-8h-8v-8H20v8h-8v8H6V32z"/>
+        <path fill="#9bfff0" d="M30 8h60v6H30zM20 14h10v8H20zM90 14h10v8H90zM10 24h10v8H10zM100 24h10v8h-10z"/>
+        <path fill="#187a79" d="M52 40h16v8H52zM20 32h24v7H20zM76 32h24v7H76z"/>
       </svg>
       <div class="fragments" id="fragments"></div>
     </div>
@@ -37,9 +40,9 @@
   <header class="header">
     <nav class="container nav" aria-label="Main navigation">
       <a class="brand" href="#top" aria-label="MayhemSMP home"><img src="avatar.png" alt=""><span>MAYHEM<span>SMP</span></span></a>
-      <div class="nav-links"><a href="#features">Features</a><a href="#release">Release</a></div>
+      <div class="nav-links"><a href="#features">Features</a><a href="#playground">Play</a><a href="#release">Release</a></div>
       <!-- Replace # with your Discord invite or server link. -->
-      <a class="button button-outline nav-cta" href="#" data-placeholder>Join the community <span aria-hidden="true">↗</span></a>
+      <a class="button button-outline nav-cta" href="https://discord.gg/j5wZPusb88" target="_blank" rel="noopener noreferrer">Join the community <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -50,13 +53,11 @@
         <h1>Mayhem<span>SMP.</span></h1>
         <p class="hero-subtitle">Your next big adventure starts here.</p>
         <p class="hero-description">Build your story, find your people, and make this world yours.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#" data-placeholder>Join Server <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#features">Explore the server <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-actions"><a class="button button-primary" href="https://discord.gg/j5wZPusb88" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#features">Explore the server <span aria-hidden="true">↓</span></a></div>
         <p class="hero-note"><span class="small-square"></span> Minecraft SMP <span class="divider">/</span> Full release coming soon</p>
       </div>
-      <div class="hero-art">
-        <div class="art-frame"><img src="avatar.png" alt="MayhemSMP logo against a Minecraft-inspired landscape"><div class="art-shade"></div><div class="art-label"><span>YOUR WORLD AWAITS</span><strong>PLAY YOUR WAY <span>↗</span></strong></div></div>
-        <div class="art-tag"><span class="tag-spark">✳</span><div><strong>Something new</strong><span>is on the horizon.</span></div></div>
-        <span class="art-cross cross-one" aria-hidden="true">+</span><span class="art-cross cross-two" aria-hidden="true">+</span>
+      <div class="hero-art" id="hero-art">
+        <div class="art-frame"><img src="avatar.png" alt="MayhemSMP logo against a Minecraft-inspired landscape"></div>
       </div>
     </section>
 
@@ -64,18 +65,57 @@
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow">THE MAYHEM EXPERIENCE</p><h2>More than just<br><span>survival.</span></h2></div><p>New adventures, new faces, and plenty of reasons to come back.</p></div>
         <div class="feature-grid">
-          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🎫</span><span>01</span></div><h3>Custom Battle Pass</h3><p>Make progress your own and unlock unique rewards along the way.</p><span class="card-line" aria-hidden="true"></span></article>
-          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🎉</span><span>02</span></div><h3>Custom Events</h3><p>Jump into regular events made for the whole community.</p><span class="card-line" aria-hidden="true"></span></article>
-          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🌍</span><span>03</span></div><h3>Fresh World</h3><p>Explore a new world and leave your mark wherever you go.</p><span class="card-line" aria-hidden="true"></span></article>
-          <article class="feature-card"><div class="feature-top"><span class="feature-icon" aria-hidden="true">🎥</span><span>04</span></div><h3>Content Creation</h3><p>Videos and streams are coming soon. The stories are just beginning.</p><span class="card-line" aria-hidden="true"></span></article>
+          <details class="feature-card"><summary><span class="feature-top"><span class="feature-icon" aria-hidden="true">🎫</span><span>01</span></span><strong>Custom Battle Pass</strong><span class="feature-summary">Unique rewards and progression.</span><span class="feature-toggle">More details <span aria-hidden="true">+</span></span></summary><p>Make progress your own and unlock unique rewards along the way.</p><span class="card-line" aria-hidden="true"></span></details>
+          <details class="feature-card"><summary><span class="feature-top"><span class="feature-icon" aria-hidden="true">🎉</span><span>02</span></span><strong>Custom Events</strong><span class="feature-summary">Something new to look forward to.</span><span class="feature-toggle">More details <span aria-hidden="true">+</span></span></summary><p>Jump into regular events made for the whole community.</p><span class="card-line" aria-hidden="true"></span></details>
+          <details class="feature-card"><summary><span class="feature-top"><span class="feature-icon" aria-hidden="true">🌍</span><span>03</span></span><strong>Fresh World</strong><span class="feature-summary">A new world, ready to explore.</span><span class="feature-toggle">More details <span aria-hidden="true">+</span></span></summary><p>Explore a fresh world and leave your mark wherever you go.</p><span class="card-line" aria-hidden="true"></span></details>
+          <details class="feature-card"><summary><span class="feature-top"><span class="feature-icon" aria-hidden="true">🎥</span><span>04</span></span><strong>Content Creation</strong><span class="feature-summary">Videos and streams coming soon.</span><span class="feature-toggle">More details <span aria-hidden="true">+</span></span></summary><p>The stories are just beginning. Stay tuned for videos and streams.</p><span class="card-line" aria-hidden="true"></span></details>
         </div>
       </div>
     </section>
 
-    <section class="release section" id="release"><div class="container"><div class="release-panel"><div class="release-pattern" aria-hidden="true">✳</div><div class="release-copy"><p class="eyebrow"><span class="status-dot"></span> FULL RELEASE COMING SOON</p><h2>Be there from<br><span>the beginning.</span></h2><p>We’re getting everything ready. Join our Discord for news, updates, and a place in the community.</p><a class="button button-primary" href="#" data-placeholder>Join Discord to stay updated <span aria-hidden="true">↗</span></a></div></div></div></section>
+    <section class="playground section" id="playground">
+      <div class="container play-layout">
+        <div class="play-copy">
+          <p class="eyebrow">TAKE A BREAK</p>
+          <h2>A little <span>mining break.</span></h2>
+          <p>While the world is getting ready, see what you can uncover. Three hits break a block.</p>
+          <div class="play-instructions"><span class="instruction-number">01</span><div><strong>Tap to mine</strong><small>Or focus the block and press Enter or Space.</small></div></div>
+          <div class="play-instructions"><span class="instruction-number">02</span><div><strong>Keep exploring</strong><small>Discover different blocks and keep your count.</small></div></div>
+          <p class="game-disclaimer">Just for fun on this website. Not connected to in-game items. Your progress is saved in this browser.</p>
+        </div>
+        <div class="game-panel" id="game-panel">
+          <div class="game-top"><span>MINING BREAK</span><span class="game-online"><i></i> READY TO PLAY</span></div>
+          <div class="game-stage" id="game-stage">
+            <div class="game-glow" aria-hidden="true"></div>
+            <button type="button" class="mine-block" id="mine-block" aria-label="Mine the block; three hits break it" aria-describedby="mine-tip">
+              <svg viewBox="0 0 120 120" aria-hidden="true" shape-rendering="crispEdges">
+                <path fill="#626d63" d="M0 0h120v120H0z"/><path fill="#7a867a" d="M0 0h30v15H0zM60 0h30v15H60zM15 30h30v15H15zM75 30h30v15H75zM0 75h15v30H0zM45 75h30v15H45zM90 90h30v15H90z"/><path fill="#4b584e" d="M30 15h15v15H30zM90 15h30v15H90zM0 45h15v15H0zM60 45h15v15H60zM30 60h15v15H30zM90 60h15v15H90zM15 90h30v15H15zM60 105h30v15H60z"/><path class="ore-vein" d="M18 18h12v9H18zM27 24h10v10H27zM75 48h12v10H75zM83 56h12v12H83zM33 85h12v10H33zM42 93h9v9h-9z"/>
+              </svg>
+              <svg class="mine-cracks" viewBox="0 0 120 120" aria-hidden="true"><g class="mine-crack-one"><path d="M80 12 68 32 75 41 58 52 66 65 49 78"/><path d="m68 32-18-3-9-14M58 52 39 48 27 58"/></g><g class="mine-crack-two"><path d="M49 78 38 84 28 104 12 108M66 65 86 70 91 86 110 94M75 41l22-6 10-18"/><path d="m38 84-3-16-17-4M86 70l9-14 15-4M49 78l6 17-7 20"/></g></svg>
+            </button>
+            <div class="game-particles" id="game-particles" aria-hidden="true"></div>
+          </div>
+          <div class="game-bottom"><div><strong id="block-name">Stone block</strong><span id="mine-tip">Tap the block to mine</span></div><div class="hit-meter" role="img" aria-label="Block progress: 0 of 3 hits"><i></i><i></i><i></i></div></div>
+          <div class="game-stats"><div><span>BLOCKS MINED</span><strong id="mined-count">0</strong></div><button type="button" id="reset-game" class="reset-game">Reset progress ↺</button></div>
+          <div class="collection"><div class="collection-title"><span>DISCOVERIES</span><span id="discovery-count">0 / 5</span></div><div class="collection-items"><span class="ore-badge" data-ore="0" aria-label="Stone: not discovered"><i></i><small>Stone</small></span><span class="ore-badge" data-ore="1" aria-label="Iron: not discovered"><i></i><small>Iron</small></span><span class="ore-badge" data-ore="2" aria-label="Copper: not discovered"><i></i><small>Copper</small></span><span class="ore-badge" data-ore="3" aria-label="Gold: not discovered"><i></i><small>Gold</small></span><span class="ore-badge" data-ore="4" aria-label="Diamond: not discovered"><i></i><small>Diamond</small></span></div></div>
+          <p class="sr-only" id="game-message" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-controls container" aria-label="Website appearance">
+      <div><p class="eyebrow">MAKE IT YOURS</p><h2>Choose your vibe.</h2><p>Change the look of this page.</p></div>
+      <div class="theme-options" role="group" aria-label="Website color theme">
+        <button class="theme-button" type="button" data-theme="forest" aria-pressed="true"><span class="theme-swatch swatch-forest"></span>Forest</button>
+        <button class="theme-button" type="button" data-theme="twilight" aria-pressed="false"><span class="theme-swatch swatch-twilight"></span>Twilight</button>
+        <button class="theme-button" type="button" data-theme="ember" aria-pressed="false"><span class="theme-swatch swatch-ember"></span>Ember</button>
+      </div>
+    </section>
+
+    <section class="release section" id="release"><div class="container"><div class="release-panel"><div class="release-copy"><p class="eyebrow"><span class="status-dot"></span> FULL RELEASE COMING SOON</p><h2>Be there from<br><span>the beginning.</span></h2><p>We’re getting everything ready. Join our Discord for news, updates, and a place in the community.</p><a class="button button-primary" href="https://discord.gg/j5wZPusb88" target="_blank" rel="noopener noreferrer">Join Discord to stay updated <span aria-hidden="true">↗</span></a></div></div></div></section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#top"><img src="avatar.png" alt=""><span>MAYHEM<span>SMP</span></span></a><p>© <span id="year">2026</span> MayhemSMP. Not affiliated with Mojang or Microsoft.</p><div class="socials"><a href="#" data-placeholder>Discord ↗</a><a href="#" data-placeholder>YouTube ↗</a></div></div></footer>
+  <footer class="footer"><div class="container footer-inner"><a class="brand footer-brand" href="#top"><img src="avatar.png" alt=""><span>MAYHEM<span>SMP</span></span></a><p>© <span id="year">2026</span> MayhemSMP. Not affiliated with Mojang or Microsoft.</p><div class="socials"><a href="https://discord.gg/j5wZPusb88" target="_blank" rel="noopener noreferrer">Discord ↗</a><a href="#" data-placeholder>YouTube ↗</a></div></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
